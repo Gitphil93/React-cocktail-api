@@ -65,11 +65,10 @@ export default function Browse() {
               </li>
             ))}
           </ul>
-          <small>(showing first 60)</small>
         </div>
       </div>
 
-      <div className="grid-cards">
+      <div className="flex-cards">
         {drinks.map((c: any) => (
           <CocktailCard key={c.id} c={c} />
         ))}

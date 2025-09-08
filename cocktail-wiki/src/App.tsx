@@ -8,12 +8,12 @@ import Browse from "./pages/Browse";
 
 function Layout() {
   return (
-    <div>
+    <div className="wrapper">
       <nav className="nav">
-        <Link to="/">Random</Link>
-        <Link to="/search">Search</Link>
-        <Link to="/browse">Browse</Link>
-        <Link to="/favorites">Favorites</Link>
+        <Link to="/" id="logo">TheCocktailDB</Link>
+        <Link to="/search">SEARCH</Link>
+        <Link to="/browse">BROWSE</Link>
+        <Link to="/favorites">FAVORITES</Link>
       </nav>
       <Outlet />
     </div>

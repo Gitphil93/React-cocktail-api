@@ -5,6 +5,7 @@ import { ICocktail } from "../types";
 import Loading from "../components/Loading";
 import ErrorMessage from "../components/ErrorMessage";
 import { useFavorites } from "../context/FavoritesContext";
+import  CocktailCard  from "../components/CocktailCard";
 
 export default function CocktailInfo() {
   const { id } = useParams<{ id: string }>();
@@ -33,13 +34,14 @@ export default function CocktailInfo() {
   if (!c) return <div className="container">Not found.</div>;
 
   return (
-    <div className="container">
-      <Link to="/" className="btn outline">
+    <div className="container-info">
+      <Link to="/" className="btn left">
         ← Back
       </Link>
+      {c && <CocktailCard c={c} showSeeMore={false} />}
       <div className="detail">
-        {c.thumbnail && <img src={c.thumbnail} alt={c.name} />}
-        <div>
+      
+        <div className="info">
           <h1>{c.name}</h1>
           <p className="muted">
             {c.category} • {c.alcoholic ? "Alcoholic" : "Non‑alcoholic"} •
@@ -50,20 +52,17 @@ export default function CocktailInfo() {
               <b>Tags:</b> {c.tags.join(", ")}
             </p>
           )}
-          <button className="btn" onClick={() => toggle(c)}>
-            {isFav(c.id) ? "★ Remove favorite" : "☆ Add to favorites"}
-          </button>
           <h3>Ingredients</h3>
-          <ul>
+          <>
             {c.ingredients.map(({ ingredient, measure }) => (
-              <li key={ingredient}>
+              <p key={ingredient}>
                 <Link to={`/ingredient/${encodeURIComponent(ingredient)}`}>
                   {ingredient}
                 </Link>
                 {measure ? ` – ${measure}` : ""}
-              </li>
+              </p>
             ))}
-          </ul>
+          </>
           {c.instructions && (
             <>
               <h3>Instructions</h3>

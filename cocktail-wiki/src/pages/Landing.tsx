@@ -30,11 +30,10 @@ export default function Landing() {
 
   return (
     <div className="container">
-      <h1>Random Cocktail</h1>
-      <button className="btn" onClick={load}>
-        Give me another
+      <h1>Wanna knock down some {c?.name}s tonight?</h1>
+      <button className="btn left" onClick={load}>
+        Randomize
       </button>
-      {loading && <Loading />}
       {error && <ErrorMessage message={error} />}
       {c && <CocktailCard c={c} />}
     </div>
